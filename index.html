@@ -233,11 +233,12 @@ form.af fieldset{border:0;padding:0;margin:6px 0 0}form.af legend{font:500 11.5p
  form.af .two,form.af .three{grid-template-columns:1fr}
  .foot{flex-direction:column}
 }
+@media(max-width:380px){.top .hx{display:none}.top .lab b{display:block}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><span class="lab"><b>Wedding Hub</b><span class="hs"> · João Pessoa, PB</span></span><div class="r"><button class="pillb" id="favtop">Favoritos</button><button class="pillb f" data-add="">Adicionar espaço</button></div></div>
+<div class="top"><span class="lab"><b>Wedding Hub</b><span class="hs"> · João Pessoa, PB</span></span><div class="r"><button class="pillb" id="favtop">Favoritos</button><button class="pillb f" data-add="">Adicionar<span class="hx"> espaço</span></button></div></div>
 <main id="app"></main>
 </div>
 <div id="md" aria-hidden="true"><div class="shd" data-x></div><div class="box" id="mdb" role="dialog" aria-modal="true"></div></div>
@@ -375,7 +376,7 @@ function bottom(){return`<section class="bt"><div class="card met"><span class="
  <div class="card cta"><div><span class="lab">Adicionar</span><h2 style="margin-top:14px">Viram outro lugar?</h2><p>Coloquem o nome e o preço que receberam. O espaço entra na comparação na hora, com a marca “pesquisa pendente”, e o Claude completa o resto com fonte.</p></div><div class="r"><button class="pillb f" data-add="">Adicionar espaço ↗</button></div></div></section>
  <div class="foot lab"><span>Wedding Hub · João Pessoa</span><span>Atualizado em ${RD}</span></div>`}
 
-function render(){const y=scrollY;app.innerHTML=hero()+bars()+matrix()+fichas()+bottom();scrollTo(0,y);bind();
+function render(){const y=scrollY;app.innerHTML=bars()+matrix()+fichas()+bottom();scrollTo(0,y);bind();
  const n=Object.keys(S.fav).filter(byId).length;document.getElementById('favtop').textContent='Favoritos'+(n?' · '+n:'')}
 function renderMx(){const el=document.getElementById('cmp');if(!el)return render();const tmp=document.createElement('div');tmp.innerHTML=matrix();el.replaceWith(tmp.firstElementChild);bind();
  const n=Object.keys(S.fav).filter(byId).length;document.getElementById('favtop').textContent='Favoritos'+(n?' · '+n:'')}
