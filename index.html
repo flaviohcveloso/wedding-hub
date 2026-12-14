@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wedding Hub · Espaços em João Pessoa</title>
-<meta name="claude:search" content="Comparação de espaços para casamento em João Pessoa, PB: preço de locação publicado, capacidade, buffet livre ou da casa, ar-condicionado, área externa, estacionamento, mobiliário, cerimônia no local, horário e bônus de cada lugar, com fonte. Permite adicionar espaços e orçamentos próprios.">
+<meta name="claude:search" content="Comparação dos orçamentos de espaços para casamento em João Pessoa, PB, que o casal recebeu: preço de locação por dia da semana, capacidade, buffet livre ou da casa, ar-condicionado, área externa, estacionamento, mobiliário, horário, bônus e alertas. Permite adicionar novos orçamentos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
@@ -176,7 +176,7 @@ grid-template-areas:"h h h h h h h o o o o o" "h h h h h h h o o o o o" "h h h h
 #md .box{position:absolute;top:12px;right:12px;bottom:12px;width:min(600px,calc(100% - 24px));border-radius:var(--r);background:var(--card);overflow:auto;padding:30px 34px 40px;transform:translateX(30px);opacity:0;transition:all .35s var(--ease)}
 #md.on .box{transform:none;opacity:1}
 .x{position:absolute;top:22px;right:24px}
-#md .kick{color:var(--mute)}
+#md .kick{color:var(--mute);padding-right:110px}
 #md h2{font-size:44px;letter-spacing:-.055em;margin:12px 60px 8px 0}
 #md .addr{font:400 15px/1.4 var(--serif);color:var(--ink2)}
 .pbox{margin:22px 0;padding:22px 24px;border-radius:16px;background:var(--wine);color:#fbefe9}
@@ -208,8 +208,7 @@ form.af fieldset{border:0;padding:0;margin:6px 0 0}form.af legend{font:500 11.5p
 @media(max-width:1080px){
  .bento{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:"h h h h h h" "h h h h h h" "h h h h h h" "o o o o o o" "o o o o o o" "s s s p p p" "s s s p p p" "m m m m m m"}
  .bt{grid-template-columns:1fr}}
-@media(max-width:820px){
- .mx{display:none}.cards{display:grid;gap:10px}
+@media(max-width:1100px){
  .vc{border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer}
  .vc .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
  .vc h3{font-size:22px;letter-spacing:-.035em;line-height:1.05}
@@ -218,6 +217,10 @@ form.af fieldset{border:0;padding:0;margin:6px 0 0}form.af legend{font:500 11.5p
  .vc dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:12px 0 0;font-size:13px}
  .vc dt{color:var(--mute);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.vc dd{margin:2px 0 0}
  .vc .bn{margin-top:12px;max-width:none}
+ .mx{display:none}.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+}
+@media(max-width:820px){
+ .cards{grid-template-columns:1fr}
  .pr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;padding:10px 0}.pr .trk{grid-column:1/-1;grid-row:2;height:16px}
  .axis{grid-template-columns:1fr}.axis>div:first-child,.axis>div:last-child{display:none}
  .card{padding:22px 18px}.fx{padding:22px 0 22px 18px}.fx .sh{padding-right:18px}.fxs{padding-right:18px}
@@ -245,8 +248,7 @@ form.af fieldset{border:0;padding:0;margin:6px 0 0}form.af legend{font:500 11.5p
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
-const RD='11/12/2026';
-const CM='https://www.casamentos.com.br/';
+const RD='14/12/2026';
 const V0=[
 {id:'va-grande',orc:true,recebido:'dez/2026',validade:'5 dias úteis',nome:'Vista Alegre · Casa de Vidro',bairro:null,end:'Haras Vista Alegre',min:18000,max:null,apd:false,
  cobre:'Aluguel do salão para 5 horas de evento, com equipe de limpeza, segurança, bombeiro, gerente e operacional. Orçamento para 2027.',trecho:'',fonte:null,
@@ -269,10 +271,10 @@ const V0=[
  tiers:[['Segunda a quinta',17000],['Sexta e domingo',18000],['Sábado',22000],['Sábado em 12x sem juros',26000],['Sexta e domingo em 12x',21000],['Segunda a quinta em 12x',20000]],
  cap:[null,100],capN:'R$ 50 por convidado acima de 100',buffet:null,buffetN:'O orçamento não fala de buffet',extra:[{r:'Convidado acima de 100',min:50,max:null,u:'por pessoa'},{r:'Estender até meia-noite (sex/sáb)',min:3000,max:null,u:''},{r:'Estacionamento privativo',min:600,max:null,u:''}],
  ar:null,arN:'Área aberta à beira-mar. Banheiros e camarim são climatizados.',ext:true,extN:'Mais de 1.000 m² à beira-mar, com cobertura de lona transparente de 10 × 30 m',est:true,estN:'Opcional, R$ 600 à parte',mob:null,mobN:'',cer:null,cerN:'',coz:true,cozN:'Cozinha e bar de apoio equipados',hora:'7 horas, até as 22h',
- bonus:['Pé na areia em Camboinha','Cobertura de lona 10 × 30 m','Árvore cenário','Camarim climatizado com Wi-Fi','Limpeza e segurança inclusas','12x sem juros no cartão'],
+ bonus:['À beira-mar em Camboinha','Cobertura de lona 10 × 30 m','Árvore cenário','Camarim climatizado com Wi-Fi','Limpeza e segurança inclusas','12x sem juros no cartão'],
  alerta:['Fica em Cabedelo, não em João Pessoa.','Acima de 100 convidados, paga R$ 50 por pessoa.','Estacionamento é cobrado à parte.'],
  confirmar:['Se o buffet é livre','Se a cerimônia pode ser na areia','Preço para o número real de convidados'],av:null,seg:null,links:{instagram:'https://www.instagram.com/uniquebeach/'}},
-{id:'sea',orc:true,recebido:'dez/2026',validade:'15 dias',nome:'Sea Rooftop',bairro:'Bessa',end:'Topo do Oceana Atlântico Hotel',min:6000,max:13000,apd:false,
+{id:'sea',orc:true,recebido:'dez/2026',validade:'15 dias',nome:'Sea Rooftop',bairro:null,end:null,min:6000,max:13000,apd:false,
  cobre:'Locação do rooftop em alta temporada (fevereiro, setembro, outubro e novembro). Inclui mobiliário, som, gerador, staff e louças.',trecho:'',fonte:null,
  tiers:[['Segunda a quinta',6000],['Domingo',9000],['Sexta',10000],['Sábado',13000],['Buffet com bebidas, por pessoa',270]],
  cap:null,buffet:'casa',buffetN:'A proposta vem com o buffet do rooftop, R$ 270 por pessoa com drinks',extra:[{r:'Buffet com bebidas (menu sugerido)',min:270,max:null,u:'por pessoa'}],
@@ -355,29 +357,29 @@ function bars(){const L=V.slice().sort((a,b)=>a.min-b.min);const mx=Math.max(...
  <div class="legend"><span><i></i>Do dia mais barato ao mais caro</span><span><i class="u"></i>Adicionado por vocês no site</span></div></section>`}
 
 function matrix(){const L=list();
- const rows=L.map(v=>`<tr data-o="${esc(v.id)}"><td><div class="vn"><button class="fav ${S.fav[v.id]?'on':''}" data-f="${esc(v.id)}" aria-label="Favoritar">${S.fav[v.id]?HEARTF:HEART}</button><div><b>${esc(v.nome)}</b><small>${esc(v.bairro||'Bairro não informado')}${v.av?` · ${String(v.av.n).replace('.',',')} ★ (${v.av.c})`:''}</small>${v.mine?`<br><span class="mine">${v.pesq==='feita'?'Pesquisado':'Pesquisa pendente'}</span>`:''}${v.alerta.length?`<br><span class="warn">${v.alerta.length} ${v.alerta.length>1?'alertas':'alerta'}</span>`:''}</div></div></td>
+ const rows=L.map(v=>`<tr data-o="${esc(v.id)}"><td><div class="vn"><button class="fav ${S.fav[v.id]?'on':''}" data-f="${esc(v.id)}" aria-label="Favoritar">${S.fav[v.id]?HEARTF:HEART}</button><div><b>${esc(v.nome)}</b><small>${esc(v.bairro||'Bairro não informado')}</small>${v.mine?`<br><span class="mine">Adicionado por vocês</span>`:''}${v.alerta.length?`<br><span class="warn">${v.alerta.length} ${v.alerta.length>1?'alertas':'alerta'}</span>`:''}</div></div></td>
  <td class="p tnum">${pfx(v)?'<small>a partir de</small>':''}${ptxt(v)}</td><td class="tnum">${capT(v)?esc(capT(v)):'<span class="t3 u">Não informado</span>'}${v.capN?`<span class="cn">${esc(v.capN)}</span>`:''}</td>
  <td>${bfT(v,1)}</td><td>${t3(v.ar,v.arN)}</td><td>${t3(v.ext,v.extN)}</td><td>${t3(v.est,v.estN)}</td><td>${t3(v.mob,v.mobN,'Incluso','À parte')}</td><td>${t3(v.cer,v.cerN)}</td><td>${v.hora?esc(v.hora):'<span class="t3 u">Não informado</span>'}</td>
  <td><div class="bn">${v.bonus.slice(0,3).map(b=>`<span>${esc(b)}</span>`).join('')}${v.bonus.length>3?`<em>+${v.bonus.length-3}</em>`:''}${!v.bonus.length?'<em>—</em>':''}</div></td></tr>`).join('');
- const cards=L.map(v=>`<article class="vc" data-o="${esc(v.id)}"><div class="hd"><div><h3>${esc(v.nome)}</h3><small>${esc(v.bairro||'Bairro não informado')}${v.av?` · ${String(v.av.n).replace('.',',')} ★ (${v.av.c})`:''}</small></div><button class="fav ${S.fav[v.id]?'on':''}" data-f="${esc(v.id)}" aria-label="Favoritar">${S.fav[v.id]?HEARTF:HEART}</button></div>
- <div class="p tnum">${pfx(v)?'<small>a partir de </small>':''}${ptxt(v)} <small>locação</small></div>${v.alerta.length?`<span class="warn">${v.alerta.length} ${v.alerta.length>1?'alertas':'alerta'}</span> `:''}${v.mine?`<span class="mine">${v.pesq==='feita'?'Pesquisado':'Pesquisa pendente'}</span>`:''}
+ const cards=L.map(v=>`<article class="vc" data-o="${esc(v.id)}"><div class="hd"><div><h3>${esc(v.nome)}</h3><small>${esc(v.bairro||'Bairro não informado')}</small></div><button class="fav ${S.fav[v.id]?'on':''}" data-f="${esc(v.id)}" aria-label="Favoritar">${S.fav[v.id]?HEARTF:HEART}</button></div>
+ <div class="p tnum">${pfx(v)?'<small>a partir de </small>':''}${ptxt(v)} <small>locação</small></div>${v.alerta.length?`<span class="warn">${v.alerta.length} ${v.alerta.length>1?'alertas':'alerta'}</span> `:''}${v.mine?`<span class="mine">Adicionado por vocês</span>`:''}
  <dl><div><dt>Capacidade</dt><dd>${capT(v)?esc(capT(v)):'<span class="t3 u">Não informado</span>'}</dd></div><div><dt>Buffet</dt><dd>${bfT(v)}</dd></div><div><dt>Ar-condicionado</dt><dd>${t3(v.ar)}</dd></div><div><dt>Área externa</dt><dd>${t3(v.ext)}</dd></div><div><dt>Estacionamento</dt><dd>${t3(v.est)}</dd></div><div><dt>Mobiliário</dt><dd>${t3(v.mob,'','Incluso','À parte')}</dd></div><div><dt>Cerimônia</dt><dd>${t3(v.cer)}</dd></div><div><dt>Horário</dt><dd>${v.hora?esc(v.hora):'<span class="t3 u">Não informado</span>'}</dd></div></dl>
  ${v.bonus.length?`<div class="bn">${v.bonus.map(b=>`<span>${esc(b)}</span>`).join('')}</div>`:''}</article>`).join('');
- return`<section class="card" id="cmp"><div class="sh"><div><span class="lab">02 · Comparação</span><h2>O que cada um oferece</h2><p>Toque num espaço para ver a fonte do preço, os alertas e o que perguntar antes de fechar.</p></div></div>
+ return`<section class="card" id="cmp"><div class="sh"><div><span class="lab">02 · Comparação</span><h2>O que cada um oferece</h2><p>Toque num espaço para ver todos os valores do orçamento, os alertas e o que perguntar antes de fechar.</p></div></div>
  <div class="flt">${FL.map(([k,n])=>`<button class="chip ${F.on[k]?'on':''}" data-fl="${k}">${n}</button>`).join('')}<button class="chip ${F.fav?'on':''}" data-fl="fav">Só favoritos</button><span class="sp"></span>
  <label>Convidados<input type="number" id="fg" min="1" inputmode="numeric" placeholder="ex. 150" value="${esc(F.g)}"></label>
- <select id="fs" aria-label="Ordenar"><option value="lo">Menor preço</option><option value="hi" ${F.sort==='hi'?'selected':''}>Maior preço</option><option value="cap" ${F.sort==='cap'?'selected':''}>Maior capacidade</option><option value="av" ${F.sort==='av'?'selected':''}>Mais bem avaliados</option><option value="bn" ${F.sort==='bn'?'selected':''}>Mais bônus</option></select></div>
+ <select id="fs" aria-label="Ordenar"><option value="lo">Menor preço</option><option value="hi" ${F.sort==='hi'?'selected':''}>Maior preço</option><option value="cap" ${F.sort==='cap'?'selected':''}>Maior capacidade</option><option value="bn" ${F.sort==='bn'?'selected':''}>Mais bônus</option></select></div>
  ${L.length?`<div class="mx"><table><thead><tr><th>Espaço</th><th>Locação</th><th>Capacidade</th><th>Buffet</th><th>Ar-cond.</th><th>Área externa</th><th>Estacion.</th><th>Mobiliário</th><th>Cerimônia</th><th>Horário</th><th>Bônus</th></tr></thead><tbody>${rows}</tbody></table></div><div class="cards">${cards}</div>
  <div class="key"><span class="t3 y"><i></i>Tem</span><span class="t3 n"><i></i>Não tem</span><span class="t3 c"><i></i>Só o buffet da casa</span><span class="t3 u"><i></i>O espaço não informou</span></div>`
  :`<div class="empty">Nenhum espaço com esses filtros.<p>Tirem um filtro ou diminuam o número de convidados.</p></div>`}</section>`}
 
-function fichas(){return`<section class="fx"><div class="sh"><div><span class="lab">03 · Fichas</span><h2>Antes de fechar</h2><p>Bônus e alertas de cada lugar, tirados do perfil e das avaliações.</p></div></div>
- <div class="fxs">${V.slice().sort((a,b)=>a.min-b.min).map((v,i)=>`<button class="fc" data-o="${esc(v.id)}"><div class="lab"><span>${String(i+1).padStart(2,'0')}</span><span>${esc(v.bairro||'João Pessoa')}</span></div><h3>${esc(v.nome)}</h3>${v.cobre?`<div class="q">${esc(v.cobre.length>120?v.cobre.slice(0,118)+'…':v.cobre)}</div>`:''}
+function fichas(){return`<section class="fx"><div class="sh"><div><span class="lab">03 · Fichas</span><h2>Antes de fechar</h2><p>Bônus e alertas de cada lugar, tirados dos orçamentos.</p></div></div>
+ <div class="fxs">${V.slice().sort((a,b)=>a.min-b.min).map((v,i)=>`<button class="fc" data-o="${esc(v.id)}"><div class="lab"><span>${String(i+1).padStart(2,'0')}</span><span>${esc(v.bairro||'Bairro não informado')}</span></div><h3>${esc(v.nome)}</h3>${v.cobre?`<div class="q">${esc(v.cobre.length>120?v.cobre.slice(0,118)+'…':v.cobre)}</div>`:''}
  <ul>${v.bonus.slice(0,3).map(b=>`<li>${esc(b)}</li>`).join('')}${v.alerta.slice(0,2).map(a=>`<li class="w">${esc(a)}</li>`).join('')}</ul><div class="ft tnum"><span>${pfx(v)?'<small>a partir de </small>':''}${ptxt(v)}</span><span class="go">↗</span></div></button>`).join('')}</div></section>`}
 
-function bottom(){return`<section class="bt"><div class="card met"><span class="lab" style="color:var(--mute)">04 · Metodologia</span><h3 style="margin-top:14px">De onde vêm os números</h3><p>Todos os preços vêm dos orçamentos que vocês receberam dos próprios espaços: Vista Alegre, Unique Beach, Sea Rooftop, M’aralto e Jardim Riviera. Os números e as condições foram copiados das propostas, sem pesquisa de fora. O endereço do Sea Rooftop (topo do Oceana Atlântico Hotel, no Bessa) é a única informação que não veio do orçamento.</p>
+function bottom(){return`<section class="bt"><div class="card met"><span class="lab" style="color:var(--mute)">04 · Metodologia</span><h3 style="margin-top:14px">De onde vêm os números</h3><p>Todos os preços vêm dos orçamentos que vocês receberam dos próprios espaços: Vista Alegre, Unique Beach, Sea Rooftop, M’aralto e Jardim Riviera. Os números e as condições foram copiados das propostas, sem nenhuma pesquisa de fora.</p>
  <h3>O que ficou de fora</h3><ul><li>Só entra espaço com orçamento em mãos. Quando chegar um novo, é só adicionar.</li><li>Preço por convidado nunca vira preço de locação. Quando o lugar cobra buffet por pessoa, esse valor aparece separado, nos detalhes.</li><li>Quando o espaço não diz se tem algo, a tabela mostra “não informado”. Nada foi preenchido no chute.</li></ul></div>
- <div class="card cta"><div><span class="lab">Adicionar</span><h2 style="margin-top:14px">Viram outro lugar?</h2><p>Coloquem o nome e o preço que receberam. O espaço entra na comparação na hora, com a marca “pesquisa pendente”, e o Claude completa o resto com fonte.</p></div><div class="r"><button class="pillb f" data-add="">Adicionar espaço ↗</button></div></div></section>
+ <div class="card cta"><div><span class="lab">Adicionar</span><h2 style="margin-top:14px">Viram outro lugar?</h2><p>Coloquem o nome, o preço e o que o orçamento inclui. O espaço entra na comparação na hora.</p></div><div class="r"><button class="pillb f" data-add="">Adicionar espaço ↗</button></div></div></section>
  <div class="foot lab"><span>Wedding Hub · João Pessoa</span><span>Atualizado em ${RD}</span></div>`}
 
 function render(){const y=scrollY;app.innerHTML=bars()+matrix()+fichas()+bottom();scrollTo(0,y);bind();
@@ -390,16 +392,16 @@ function bind(){const g=document.getElementById('fg'),s=document.getElementById(
 
 const lnks=(v,full)=>{const L=v.links||{},a=[];if(url(L.instagram))a.push(['Instagram',L.instagram]);if(url(L.site))a.push(['Site',L.site]);if(url(L.facebook))a.push(['Facebook',L.facebook]);
  a.push([url(L.maps)?'Mapa':'Buscar no mapa',url(L.maps)||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v.nome+' '+(v.end||'')+' João Pessoa PB')]);
- if(url(L.plataforma))a.push(['Casamentos.com.br',L.plataforma]);if(full)(L.outros||[]).filter(url).forEach(u=>{try{a.push([new URL(u).hostname.replace('www.',''),u])}catch(e){}});
+if(full)(L.outros||[]).filter(url).forEach(u=>{try{a.push([new URL(u).hostname.replace('www.',''),u])}catch(e){}});
  return a.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')};
 
 function modal(id){const v=byId(id);if(!v)return;
- document.getElementById('mdb').innerHTML=`<button class="pillb x" data-x>Fechar</button><div class="kick lab">Espaço · ${esc(v.bairro||'João Pessoa')}${v.mine?' · adicionado por vocês':''}</div>
- ${v.mine?`<div class="note">${v.pesq==='feita'?`Pesquisa feita pelo Claude${v.enrData?' em '+esc(v.enrData):''}. Os dados abaixo vêm das fontes listadas em Links.`:'Pesquisa pendente. O Claude vai buscar endereço, Instagram, estrutura, bônus e avaliações deste espaço e preencher aqui, com as fontes.'}</div>`:''}
+ document.getElementById('mdb').innerHTML=`<button class="pillb x" data-x>Fechar</button><div class="kick lab">Espaço · ${esc(v.bairro||'bairro não informado')}${v.mine?' · adicionado por vocês':''}</div>
+ 
  <h2>${esc(v.nome)}</h2><div class="addr">${esc([v.end,v.bairro].filter(Boolean).join(' · ')||'Endereço não informado')}</div>
  <div class="pbox"><div class="lab" style="color:#e8b9bf;margin-bottom:10px">Locação</div><div class="big tnum">${pfx(v)?'<small>a partir de </small>':''}${ptxt(v)}</div>${v.cobre?`<p>${esc(v.cobre)}</p>`:''}${v.tiers?`<dl class="tiers">${v.tiers.map(([l,x])=>`<dt>${esc(l)}</dt><dd class="tnum">${x?brl(x):'Incluso'}</dd>`).join('')}</dl>`:''}${v.trecho?`<p><q>${esc(v.trecho)}</q></p>`:''}<p>${v.orc?`Orçamento que vocês receberam${v.recebido?' ('+esc(v.recebido)+')':''}${v.validade?' · válido por '+esc(v.validade):''}`:v.mine?'Informado por vocês':'Publicado pelo espaço'}${url(v.fonte)?` · <a href="${esc(v.fonte)}" target="_blank" rel="noopener">fonte</a>`:''}${v.mine||v.orc?'':' · coletado em '+RD}</p></div>
  ${v.extra.length?`<div class="sub lab">Outros valores (não são locação)</div><dl class="kv">${v.extra.map(x=>`<dt>${esc(x.r)}</dt><dd class="tnum">${x.apd?'a partir de ':''}${brl(x.min)}${x.max?' – '+kk(x.max):''} ${esc(x.u||'')}</dd>`).join('')}</dl>`:''}
- <div class="sub lab">O que oferece</div><dl class="kv"><dt>Capacidade</dt><dd>${capT(v)?esc(capT(v))+' convidados':'<span class="t3 u">Não informado</span>'}${v.capN?' · '+esc(v.capN):''}</dd><dt>Buffet</dt><dd>${bfT(v,1)}</dd><dt>Ar-condicionado</dt><dd>${t3(v.ar,v.arN)}</dd><dt>Área externa</dt><dd>${t3(v.ext,v.extN)}</dd><dt>Estacionamento</dt><dd>${t3(v.est,v.estN)}</dd><dt>Mobiliário</dt><dd>${t3(v.mob,v.mobN,'Incluso','À parte')}</dd><dt>Cerimônia no local</dt><dd>${t3(v.cer,v.cerN)}</dd><dt>Cozinha para o buffet</dt><dd>${t3(v.coz,v.cozN)}</dd><dt>Horário</dt><dd>${v.hora?esc(v.hora):'<span class="t3 u">Não informado</span>'}</dd><dt>Avaliação</dt><dd>${v.av?`${String(v.av.n).replace('.',',')} ★ · ${v.av.c} ${v.av.c>1?'avaliações':'avaliação'}${v.mine?'':' no Casamentos.com.br'}`:'<span class="t3 u">Não encontrada</span>'}</dd>${v.seg?`<dt>Instagram</dt><dd>${esc(v.seg)} seguidores</dd>`:''}</dl>
+ <div class="sub lab">O que oferece</div><dl class="kv"><dt>Capacidade</dt><dd>${capT(v)?esc(capT(v))+' convidados':'<span class="t3 u">Não informado</span>'}${v.capN?' · '+esc(v.capN):''}</dd><dt>Buffet</dt><dd>${bfT(v,1)}</dd><dt>Ar-condicionado</dt><dd>${t3(v.ar,v.arN)}</dd><dt>Área externa</dt><dd>${t3(v.ext,v.extN)}</dd><dt>Estacionamento</dt><dd>${t3(v.est,v.estN)}</dd><dt>Mobiliário</dt><dd>${t3(v.mob,v.mobN,'Incluso','À parte')}</dd><dt>Cerimônia no local</dt><dd>${t3(v.cer,v.cerN)}</dd><dt>Cozinha para o buffet</dt><dd>${t3(v.coz,v.cozN)}</dd><dt>Horário</dt><dd>${v.hora?esc(v.hora):'<span class="t3 u">Não informado</span>'}</dd></dl>
  ${v.bonus.length?`<div class="sub lab">Bônus</div><div class="bn" style="max-width:none">${v.bonus.map(b=>`<span>${esc(b)}</span>`).join('')}</div>`:''}
  ${v.alerta.length?`<div class="sub lab" style="color:var(--orange)">Alertas</div><ul class="ll">${v.alerta.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}
  ${v.confirmar.length?`<div class="sub lab">Perguntar antes de fechar</div><ul class="ll">${v.confirmar.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}
@@ -411,7 +413,7 @@ const close=()=>{const m=document.getElementById('md');m.classList.remove('on');
 
 function addForm(editId){const u=editId?U.find(x=>x._id===editId)||{}:{};
  const tsel=(n,l,val,yes='Sim',no='Não')=>`<label>${l}<select name="${n}"><option value="">Não sei</option><option value="1" ${val===true?'selected':''}>${yes}</option><option value="0" ${val===false?'selected':''}>${no}</option></select></label>`;
- document.getElementById('mdb').innerHTML=`<button class="pillb x" data-x>Fechar</button><div class="kick lab">Cadastro de vocês</div><h2>${editId?'Editar espaço':'Adicionar espaço'}</h2><div class="addr">Entra na comparação na hora, marcado como “pesquisa pendente”. O que vocês não souberem, deixem em branco: o Claude pesquisa e completa com fonte.</div>
+ document.getElementById('mdb').innerHTML=`<button class="pillb x" data-x>Fechar</button><div class="kick lab">Cadastro de vocês</div><h2>${editId?'Editar espaço':'Adicionar espaço'}</h2><div class="addr">Entra na comparação na hora. O que o orçamento não disser, deixem em “Não sei”: a tabela mostra “não informado”.</div>
  <form id="af" class="af"><label>Nome do espaço<input name="nome" required value="${esc(u.nome||'')}"></label>
  <div class="two"><label>Preço da locação (R$)<input name="min" type="number" min="0" step="0.01" inputmode="decimal" required value="${esc(u.min??'')}"></label><label>Até (R$), se for faixa<input name="max" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(u.max??'')}"></label></div>
  <label class="ck"><input type="checkbox" name="apd" ${u.apd?'checked':''}> Valor “a partir de”</label>
